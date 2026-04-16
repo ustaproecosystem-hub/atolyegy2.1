@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#050505">
+    <title>ATOLYEGY · DİJİTAL PLATFORMLAR</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rr-gold: #c49a6c;
+            --rr-gold-deep: #8e6d46;
+            --rr-gold-light: #dbb47a;
+            --rr-bg: #050505;
+            --rr-bg-card: rgba(10, 10, 10, 0.85);
+            --rr-border: rgba(196, 154, 108, 0.2);
+            --rr-text: #f0ebe2;
+            --rr-text-muted: #b8aa9a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        html {
+            height: 100%;
+            overflow-x: hidden;
+        }
+        
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: var(--rr-bg);
+            color: var(--rr-text);
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* altın dokulu arka plan */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: url('https://www.transparenttextures.com/patterns/stardust.png');
+            opacity: 0.12;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        /* iOS SAFARI 100VH DÜZELTMESİ */
+        @supports (-webkit-touch-callout: none) {
+            body {
+                min-height: -webkit-fill-available;
+            }
+        }
+        
+        /* ========= ANA KONTEYNER - KAYDIRMALI ========= */
+        .safe-area-container {
+            width: 100%;
+            max-width: 100%;
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 10px;
+            padding-bottom: calc(10px + env(safe-area-inset-bottom, 10px));
+            position: relative;
+            z-index: 1;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            max-height: 100vh;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 100%;
+            background: var(--rr-bg-card);
+            backdrop-filter: blur(10px);
+            border-radius: 0;
+            padding: 20px 15px;
+            border: 1px solid var(--rr-border);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4), 0 0 0 1px rgba(196,154,108,0.1);
+            margin: auto 0;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--rr-border);
+            padding-bottom: 12px;
+        }
+        
+        .main-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.6em, 7vw, 2.2em);
+            font-weight: 700;
+            background: radial-gradient(circle at 30% 20%, #f3e0bc 0%, var(--rr-gold) 45%, #a77c48 80%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+            line-height: 1.2;
+            letter-spacing: 4px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            color: var(--rr-text-muted);
+            font-size: clamp(0.85em, 4vw, 1em);
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+        
+        /* ========= SOSYAL KARTLAR GRID ========= */
+        .social-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-top: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .social-card {
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px);
+            border: 1px solid var(--rr-border);
+            border-radius: 0;
+            padding: 14px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            cursor: pointer;
+            min-height: 88px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            touch-action: manipulation;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .social-card::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--rr-gold);
+            transition: 0.5s ease;
+        }
+        
+        .social-card:active {
+            background: rgba(196, 154, 108, 0.08);
+            transform: translateY(-2px);
+            border-color: var(--rr-gold);
+        }
+        
+        .social-card:active::after {
+            width: 100%;
+        }
+        
+        .social-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 8px;
+        }
+        
+        .social-logo {
+            width: 38px;
+            height: 38px;
+            border-radius: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid rgba(196,154,108,0.3);
+        }
+        
+        .social-logo img {
+            width: 22px;
+            height: 22px;
+            object-fit: contain;
+            filter: brightness(0) invert(1);
+        }
+        
+        .social-info {
+            flex: 1;
+            text-align: left;
+        }
+        
+        .account-name {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1em, 4.5vw, 1.1em);
+            font-weight: 600;
+            color: var(--rr-gold);
+            line-height: 1.2;
+            margin-bottom: 2px;
+            letter-spacing: 2px;
+        }
+        
+        .account-handle {
+            color: var(--rr-text-muted);
+            font-size: clamp(0.75em, 4vw, 0.85em);
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+        }
+        
+        .account-desc {
+            color: var(--rr-text-muted);
+            font-size: clamp(0.75em, 4vw, 0.85em);
+            line-height: 1.3;
+            text-align: left;
+            font-family: 'Cormorant Garamond', serif;
+            letter-spacing: 0.3px;
+        }
+
+        /* ========= İLETİŞİM MODAL ========= */
+        .contact-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5, 5, 5, 0.96);
+            backdrop-filter: blur(12px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+
+        .contact-content {
+            background: var(--rr-bg-card);
+            backdrop-filter: blur(8px);
+            border-radius: 0;
+            padding: 24px;
+            width: 100%;
+            max-width: 320px;
+            border: 1px solid var(--rr-border);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(196,154,108,0.15);
+        }
+
+        .contact-title {
+            text-align: center;
+            font-family: 'Cinzel', serif;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            color: var(--rr-gold);
+            letter-spacing: 3px;
+            font-weight: 500;
+            border-bottom: 1px solid var(--rr-border);
+            padding-bottom: 12px;
+        }
+
+        .contact-option {
+            background: rgba(0,0,0,0.4);
+            border: 1px solid var(--rr-border);
+            border-radius: 0;
+            padding: 16px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .contact-option:active {
+            background: rgba(196, 154, 108, 0.1);
+            border-color: var(--rr-gold);
+        }
+
+        .contact-person {
+            font-family: 'Cinzel', serif;
+            font-weight: 500;
+            font-size: 1em;
+            margin-bottom: 4px;
+            color: var(--rr-gold);
+            letter-spacing: 1px;
+        }
+
+        .contact-role {
+            font-size: 0.75em;
+            color: var(--rr-text-muted);
+            margin-bottom: 12px;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+        }
+
+        .contact-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .contact-action-btn {
+            background: transparent;
+            color: var(--rr-gold);
+            border: 1px solid var(--rr-border);
+            padding: 8px 16px;
+            border-radius: 0;
+            font-size: 0.8em;
+            cursor: pointer;
+            flex: 1;
+            transition: all 0.3s ease;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 1px;
+        }
+
+        .contact-action-btn:active {
+            background: var(--rr-gold);
+            color: #050505;
+            border-color: var(--rr-gold);
+        }
+
+        .close-modal {
+            background: transparent;
+            color: var(--rr-text-muted);
+            border: 1px solid var(--rr-border);
+            padding: 10px 20px;
+            border-radius: 0;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 12px;
+            font-size: 0.85em;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .close-modal:active {
+            background: rgba(196, 154, 108, 0.15);
+            color: var(--rr-gold);
+        }
+
+        /* ========= OTOMATİK EKRAN SENKRONİZASYONU ========= */
+        @media (max-height: 670px) {
+            .safe-area-container {
+                padding: 5px;
+                padding-bottom: calc(5px + env(safe-area-inset-bottom, 5px));
+            }
+            
+            .container {
+                padding: 12px 10px;
+                margin-top: 5px;
+            }
+            
+            .social-card {
+                min-height: 78px;
+                padding: 10px;
+            }
+            
+            .social-logo {
+                width: 32px;
+                height: 32px;
+            }
+            
+            .social-logo img {
+                width: 18px;
+                height: 18px;
+            }
+            
+            .header {
+                margin-bottom: 10px;
+            }
+        }
+
+        @media (max-height: 570px) {
+            .safe-area-container {
+                padding: 3px;
+                padding-bottom: calc(3px + env(safe-area-inset-bottom, 3px));
+            }
+            
+            .container {
+                padding: 10px 8px;
+                margin-top: 3px;
+            }
+            
+            .social-card {
+                min-height: 72px;
+                padding: 8px;
+            }
+            
+            .social-logo {
+                width: 28px;
+                height: 28px;
+            }
+            
+            .social-logo img {
+                width: 16px;
+                height: 16px;
+            }
+            
+            .header {
+                margin-bottom: 8px;
+            }
+        }
+
+        @media (min-height: 800px) {
+            .safe-area-container {
+                padding: 20px;
+                padding-bottom: calc(20px + env(safe-area-inset-bottom, 20px));
+            }
+            
+            .container {
+                padding: 24px 20px;
+            }
+            
+            .social-card {
+                min-height: 95px;
+                padding: 16px;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .safe-area-container {
+                max-width: 480px;
+                margin: 0 auto;
+            }
+        }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5, 5, 5, 0.92);
+            backdrop-filter: blur(8px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+        }
+
+        .loading-spinner {
+            width: 45px;
+            height: 45px;
+            border: 2px solid var(--rr-border);
+            border-top: 2px solid var(--rr-gold);
+            border-radius: 0;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        body::-webkit-scrollbar {
+            display: none;
+        }
+        
+        body {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        .safe-area-container::-webkit-scrollbar {
+            width: 3px;
+        }
+        
+        .safe-area-container::-webkit-scrollbar-track {
+            background: rgba(196,154,108,0.1);
+        }
+        
+        .safe-area-container::-webkit-scrollbar-thumb {
+            background: var(--rr-gold);
+            border-radius: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <div class="contact-modal" id="contactModal">
+        <div class="contact-content">
+            <div class="contact-title">✧ İLETİŞİM ✧</div>
+            
+            <div class="contact-option">
+                <div class="contact-person">Uğur AYDIN</div>
+                <div class="contact-role">Baş Tasarım Danışmanı</div>
+                <div class="contact-actions">
+                    <button class="contact-action-btn" onclick="openWhatsApp('05312431680')">WhatsApp</button>
+                    <button class="contact-action-btn" onclick="callPhone('05312431680')">Telefon</button>
+                </div>
+            </div>
+            
+            <div class="contact-option">
+                <div class="contact-person">Murat KARACAN</div>
+                <div class="contact-role">Entegrasyon Sorumlusu</div>
+                <div class="contact-actions">
+                    <button class="contact-action-btn" onclick="openWhatsApp('05366959195')">WhatsApp</button>
+                    <button class="contact-action-btn" onclick="callPhone('05366959195')">Telefon</button>
+                </div>
+            </div>
+            
+            <div class="contact-option">
+                <div class="contact-person">ATOLYEGY OFİS</div>
+                <div class="contact-role">Merkez & Gösterim Alanı</div>
+                <div class="contact-actions">
+                    <button class="contact-action-btn" onclick="openLocation()">Konumu Aç</button>
+                </div>
+                <div style="text-align: center; margin-top: 10px; font-size: 0.7em; color: var(--rr-text-muted); font-family: 'Cormorant Garamond', serif;">
+                    Barbaros Mah. Teknopark Bulvarı No:1<br>
+                    Silikon Vadisi, İstanbul
+                </div>
+            </div>
+            
+            <button class="close-modal" onclick="closeContactModal()">KAPAT</button>
+        </div>
+    </div>
+
+    <div class="safe-area-container">
+        <div class="container">
+            <div class="header">
+                <h1 class="main-title">DİJİTAL PLATFORMLAR</h1>
+                <div class="subtitle">sosyal medya ağımız</div>
+            </div>
+            
+            <div class="social-grid">
+                <!-- 1. YouTube -->
+                <div class="social-card" onclick="openLink('https://youtube.com/@atolyegy')">
+                    <div class="social-header">
+                        <div class="social-logo" style="background: #CC0000;">
+                            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/youtube.svg" alt="YouTube">
+                        </div>
+                        <div class="social-info">
+                            <div class="account-name">YouTube</div>
+                            <div class="account-handle">@atolyegy</div>
+                        </div>
+                    </div>
+                    <div class="account-desc">
+                        Faydalı ve yaratıcı videolar, tasarım süreçleri
+                    </div>
+                </div>
+                
+                <!-- 2. Instagram -->
+                <div class="social-card" onclick="openLink('https://www.instagram.com/atolyegy/')">
+                    <div class="social-header">
+                        <div class="social-logo" style="background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);">
+                            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/instagram.svg" alt="Instagram">
+                        </div>
+                        <div class="social-info">
+                            <div class="account-name">Instagram</div>
+                            <div class="account-handle">@atolyegy</div>
+                        </div>
+                    </div>
+                    <div class="account-desc">
+                        Güncel paylaşımlar, özel içerikler ve hikayeler
+                    </div>
+                </div>
+                
+                <!-- 3. TikTok -->
+                <div class="social-card" onclick="openLink('https://www.tiktok.com/@atolyegy/')">
+                    <div class="social-header">
+                        <div class="social-logo" style="background: #000000;">
+                            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/tiktok.svg" alt="TikTok">
+                        </div>
+                        <div class="social-info">
+                            <div class="account-name">TikTok</div>
+                            <div class="account-handle">@atolyegy</div>
+                        </div>
+                    </div>
+                    <div class="account-desc">
+                        Eğlenceli ve ilham verici kısa videolar
+                    </div>
+                </div>
+                
+                <!-- 4. Web Sitesi -->
+                <div class="social-card" onclick="openLink('https://atolyegy.com/')">
+                    <div class="social-header">
+                        <div class="social-logo" style="background: #c49a6c;">
+                            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/internetexplorer.svg" alt="Web Sitesi">
+                        </div>
+                        <div class="social-info">
+                            <div class="account-name">Web Sitesi</div>
+                            <div class="account-handle">atolyegy.com</div>
+                        </div>
+                    </div>
+                    <div class="account-desc">
+                        Tüm hizmetler, portfolyo ve kurumsal bilgiler
+                    </div>
+                </div>
+                
+                <!-- 5. Facebook -->
+                <div class="social-card" onclick="openLink('https://www.facebook.com/people/Atolyegy/61579042655875/')">
+                    <div class="social-header">
+                        <div class="social-logo" style="background: #1877F2;">
+                            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/facebook.svg" alt="Facebook">
+                        </div>
+                        <div class="social-info">
+                            <div class="account-name">Facebook</div>
+                            <div class="account-handle">Atolyegy</div>
+                        </div>
+                    </div>
+                    <div class="account-desc">
+                        Güncel haberler, etkinlikler ve topluluk
+                    </div>
+                </div>
+                
+                <!-- 6. Pinterest -->
+                <div class="social-card" onclick="openLink('https://tr.pinterest.com/atolyegy/')">
+                    <div class="social-header">
+                        <div class="social-logo" style="background: #E60023;">
+                            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/pinterest.svg" alt="Pinterest">
+                        </div>
+                        <div class="social-info">
+                            <div class="account-name">Pinterest</div>
+                            <div class="account-handle">atolyegy</div>
+                        </div>
+                    </div>
+                    <div class="account-desc">
+                        İlham verici görseller, proje fikirleri ve tasarımlar
+                    </div>
+                </div>
+                
+                <!-- 7. E-posta -->
+                <div class="social-card" onclick="sendEmail('info@atolyegy.com')">
+                    <div class="social-header">
+                        <div class="social-logo" style="background: #2E7D32;">
+                            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/gmail.svg" alt="E-posta">
+                        </div>
+                        <div class="social-info">
+                            <div class="account-name">E-posta</div>
+                            <div class="account-handle">info@atolyegy.com</div>
+                        </div>
+                    </div>
+                    <div class="account-desc">
+                        Sorularınız ve iş birlikleri için resmi iletişim
+                    </div>
+                </div>
+                
+                <!-- 8. İletişim -->
+                <div class="social-card" onclick="openContactModal()">
+                    <div class="social-header">
+                        <div class="social-logo" style="background: var(--rr-gold-deep);">
+                            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/phone.svg" alt="İletişim">
+                        </div>
+                        <div class="social-info">
+                            <div class="account-name">İletişim</div>
+                            <div class="account-handle">Telefon & WhatsApp</div>
+                        </div>
+                    </div>
+                    <div class="account-desc">
+                        Ekibimizle doğrudan iletişime geçin, size özel çözümler
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let isProcessing = false;
+        
+        function openContactModal() {
+            document.getElementById('contactModal').style.display = 'flex';
+        }
+        
+        function closeContactModal() {
+            document.getElementById('contactModal').style.display = 'none';
+        }
+        
+        function openWhatsApp(phoneNumber) {
+            const message = "Merhaba, Atolyegy hakkında bilgi almak istiyorum.";
+            const url = `https://wa.me/90${phoneNumber}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+            closeContactModal();
+        }
+        
+        function callPhone(phoneNumber) {
+            window.open(`tel:+90${phoneNumber}`, '_self');
+            closeContactModal();
+        }
+        
+        function openLocation() {
+            const latitude = 41.015137;
+            const longitude = 28.979530;
+            const url = `https://www.google.com/maps/search/?api=1&query=${latitude},${longitude}`;
+            window.open(url, '_blank');
+            closeContactModal();
+        }
+        
+        function openLink(url) {
+            if (isProcessing) return;
+            isProcessing = true;
+            
+            showLoading();
+            
+            setTimeout(() => {
+                try {
+                    const newWindow = window.open(url, '_blank');
+                    
+                    if (!newWindow || newWindow.closed || typeof newWindow.closed === 'undefined') {
+                        window.location.href = url;
+                    }
+                    
+                } catch (error) {
+                    console.error('Link açılırken hata:', error);
+                    window.location.href = url;
+                }
+                
+                setTimeout(() => {
+                    hideLoading();
+                    isProcessing = false;
+                }, 800);
+            }, 200);
+        }
+        
+        function sendEmail(email) {
+            if (isProcessing) return;
+            isProcessing = true;
+            
+            showLoading();
+            
+            setTimeout(() => {
+                try {
+                    window.location.href = `mailto:${email}`;
+                } catch (error) {
+                    console.error('E-posta açılırken hata:', error);
+                }
+                
+                setTimeout(() => {
+                    hideLoading();
+                    isProcessing = false;
+                }, 800);
+            }, 200);
+        }
+        
+        function showLoading() {
+            document.getElementById('loadingOverlay').style.display = 'flex';
+        }
+        
+        function hideLoading() {
+            document.getElementById('loadingOverlay').style.display = 'none';
+        }
+        
+        function autoAdjustLayout() {
+            const safeAreaContainer = document.querySelector('.safe-area-container');
+            const container = document.querySelector('.container');
+            const screenHeight = window.innerHeight;
+            
+            if (screenHeight < 570) {
+                safeAreaContainer.style.padding = '3px';
+                safeAreaContainer.style.paddingBottom = 'calc(3px + env(safe-area-inset-bottom, 3px))';
+                container.style.marginTop = '2px';
+            } else if (screenHeight < 670) {
+                safeAreaContainer.style.padding = '5px';
+                safeAreaContainer.style.paddingBottom = 'calc(5px + env(safe-area-inset-bottom, 5px))';
+                container.style.marginTop = '5px';
+            } else if (screenHeight > 800) {
+                safeAreaContainer.style.padding = '20px';
+                safeAreaContainer.style.paddingBottom = 'calc(20px + env(safe-area-inset-bottom, 20px))';
+                container.style.marginTop = '0';
+            } else {
+                safeAreaContainer.style.padding = '10px';
+                safeAreaContainer.style.paddingBottom = 'calc(10px + env(safe-area-inset-bottom, 10px))';
+                container.style.marginTop = '0';
+            }
+        }
+        
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+        
+        window.addEventListener('load', function() {
+            autoAdjustLayout();
+            
+            if (/iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream) {
+                document.body.style.webkitOverflowScrolling = 'touch';
+            }
+            
+            if (/Android/.test(navigator.userAgent)) {
+                document.body.style.overflowScrolling = 'touch';
+            }
+            
+            setTimeout(autoAdjustLayout, 100);
+        });
+        
+        const debouncedAdjust = debounce(autoAdjustLayout, 50);
+        window.addEventListener('resize', debouncedAdjust);
+        window.addEventListener('orientationchange', function() {
+            setTimeout(autoAdjustLayout, 150);
+        });
+        
+        document.addEventListener('visibilitychange', function() {
+            if (!document.hidden) {
+                setTimeout(autoAdjustLayout, 100);
+            }
+        });
+        
+        document.addEventListener('touchstart', function() {}, {passive: true});
+        
+        window.addEventListener('beforeunload', function() {
+            isProcessing = false;
+        });
+    </script>
+</body>
+</html>
